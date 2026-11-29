@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAPIA — Один світ на двох</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #E9DFD0;
+      --bg-soft: #F4EDE2;
+      --surface: #FAF6F0;
+      --surface-muted: #EFE6D8;
+      --ink: #353A35;
+      --muted: #5F645D;
+      --olive: #7D8064;
+      --olive-dark: #63664E;
+      --terracotta: #C47D5A;
+      --terracotta-dark: #A96747;
+      --border: rgba(53, 58, 53, 0.14);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --shadow: 0 14px 34px rgba(53, 58, 53, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 64px;
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-wordmark, .serif-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 8px;
+    }
+
+    .eyebrow-terracotta {
+      color: var(--terracotta);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 237, 226, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 18px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .hamburger-btn:hover {
+      background: var(--surface-muted);
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-logo-wrap {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logo-wrap img {
+      height: 38px;
+      width: auto;
+      max-width: 132px;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .brand-wordmark {
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-btn.active::after,
+    .nav-btn:hover::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--olive);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-muted);
+      border-color: var(--border);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-count.visible {
+      display: inline-flex;
+    }
+
+    /* Brand Platform Sub-navigation Strip */
+    .brand-subnav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+    }
+
+    .brand-subnav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .subnav-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .subnav-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subnav-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .subnav-pill:hover,
+    .subnav-pill.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .search-bar-strip {
+      display: none;
+      padding: 10px 20px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .search-bar-strip.open {
+      display: block;
+    }
+
+    .search-bar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-bar-inner input {
+      flex: 1;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    /* Hero Banner */
+    .hero-section {
+      padding-top: 18px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 440px;
+      background: linear-gradient(120deg, #E9DFD0 0%, #DFD3C0 55%, #CFC2AD 100%);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 40px 44px;
+    }
+
+    .hero-title {
+      font-size: clamp(42px, 5.2vw, 68px);
+      line-height: 0.98;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      max-width: 410px;
+      font-size: 15px;
+      color: var(--ink);
+      opacity: 0.9;
+      margin: 0 0 24px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--olive);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--olive-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 11px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-terracotta:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 100%;
+      min-height: 440px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-dots {
+      position: absolute;
+      left: 44px;
+      bottom: 22px;
+      z-index: 3;
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(53, 58, 53, 0.28);
+      cursor: pointer;
+    }
+
+    .hero-dot.active {
+      width: 18px;
+      border-radius: 999px;
+      background: var(--olive);
+    }
+
+    .yuki-chip-card {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      z-index: 3;
+      max-width: 245px;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .yuki-chip-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    /* Categories Grid */
+    .section-block {
+      margin-top: 24px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .category-tile {
+      position: relative;
+      height: 158px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      text-align: left;
+    }
+
+    .category-tile img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .category-tile:hover img {
+      transform: scale(1.04);
+    }
+
+    .category-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(53, 58, 53, 0.04) 20%, rgba(53, 58, 53, 0.72) 100%);
+    }
+
+    .category-tile-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .tile-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(250, 246, 240, 0.94);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Section Header */
+    .section-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 34px 0 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading {
+      font-size: clamp(28px, 3.2vw, 38px);
+      color: var(--ink);
+    }
+
+    .link-action {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .link-action:hover {
+      color: var(--terracotta);
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--surface-muted);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tag-new {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--olive);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(250, 246, 240, 0.92);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .fav-btn.active {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+    }
+
+    .product-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .product-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .product-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    .product-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .add-cart-mini {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .add-cart-mini:hover {
+      background: var(--olive);
+      color: #fff;
+      border-color: var(--olive);
+    }
+
+    /* Editorial Panels, Brand Book, Campaign & Strategy */
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      margin-top: 26px;
+      box-shadow: 0 8px 24px rgba(53, 58, 53, 0.04);
+    }
+
+    .mission-banner {
+      background: linear-gradient(135deg, #353A35 0%, #464D45 100%);
+      color: #F4EDE2;
+      border-radius: var(--radius-lg);
+      padding: 34px 36px;
+      margin-top: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-banner .eyebrow {
+      color: #E9DFD0;
+    }
+
+    .mission-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.25;
+      margin: 6px 0 0;
+      color: #FAF6F0;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .value-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .value-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .value-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 23px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .value-text {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .story-paragraphs {
+      display: grid;
+      gap: 14px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .story-paragraphs p {
+      margin: 0;
+    }
+
+    /* Brand Book Color Swatches & Typography */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .color-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .color-swatch-top {
+      height: 126px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .color-swatch-top:hover {
+      opacity: 0.92;
+    }
+
+    .color-role-pill {
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(4px);
+    }
+
+    .color-hex-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .color-card-body {
+      padding: 14px 16px 16px;
+      flex: 1;
+    }
+
+    .color-card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .typo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .typo-specimen {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .typo-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--olive);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Mascot Yuki 5-Pillar Grid */
+    .yuki-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    /* Campaign & SMM Presentation */
+    .campaign-hero-card {
+      background: linear-gradient(125deg, #E9DFD0 0%, #DFD2BE 60%, #D5C4AC 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .campaign-directions-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .direction-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .direction-card:hover,
+    .direction-card.active {
+      transform: translateY(-3px);
+      border-color: var(--terracotta);
+    }
+
+    .direction-thumb {
+      height: 138px;
+      background: var(--surface-muted);
+      overflow: hidden;
+    }
+
+    .direction-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .direction-body {
+      padding: 14px;
+      flex: 1;
+    }
+
+    .platform-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .format-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .format-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .format-chip:hover,
+    .format-chip.active {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+    }
+
+    .format-preview-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      border-left: 3px solid var(--terracotta);
+      font-size: 13.5px;
+    }
+
+    /* Positioning Matrix Table */
+    .qa-table-wrap {
+      overflow-x: auto;
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .qa-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-soft);
+      font-size: 13.5px;
+    }
+
+    .qa-table th,
+    .qa-table td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .qa-table th {
+      background: var(--surface-muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .qa-table td:first-child {
+      width: 32%;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(233, 223, 208, 0.45);
+    }
+
+    .qa-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .view-section {
+      display: none;
+      margin-top: 14px;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .chips-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--olive);
+      color: #fff;
+      border-color: var(--olive);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .frame-img {
+      width: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* Image Fallback Placeholder */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      background: linear-gradient(145deg, #E9DFD0 0%, #DFD3C0 100%);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .img-placeholder strong {
+      color: var(--ink);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    /* Drawer & Modal */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(53, 58, 53, 0.45);
+      z-index: 60;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 370px;
+      max-width: 92vw;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      z-index: 70;
+      padding: 22px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .side-drawer.left {
+      left: 0;
+    }
+
+    .side-drawer.right {
+      right: 0;
+    }
+
+    .side-drawer.open {
+      display: flex;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .drawer-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-link {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .drawer-link:hover {
+      background: var(--surface-muted);
+    }
+
+    .cart-item-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .cart-item-row img {
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 80;
+      width: 540px;
+      max-width: 92vw;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      display: none;
+    }
+
+    .modal-box.open {
+      display: block;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .form-field input,
+    .form-field select {
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 0 12px;
+      background: var(--bg-soft);
+      color: var(--ink);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 95;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1100px) {
+      .products-grid,
+      .campaign-directions-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .values-grid,
+      .palette-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .yuki-pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .main-nav {
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .main-nav {
+        display: none;
+      }
+      .hero-card,
+      .campaign-hero-card {
+        grid-template-columns: 1fr;
+      }
+      .hero-content {
+        padding: 28px 22px 16px;
+      }
+      .hero-visual {
+        min-height: 290px;
+      }
+      .hero-visual img {
+        min-height: 290px;
+      }
+      .hero-dots {
+        left: 22px;
+        bottom: 14px;
+      }
+      .yuki-chip-card {
+        right: 14px;
+        bottom: 14px;
+        max-width: 195px;
+        padding: 10px 12px;
+      }
+      .categories-grid,
+      .products-grid,
+      .campaign-directions-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .two-col,
+      .values-grid,
+      .palette-grid,
+      .typo-grid,
+      .yuki-pillars-grid,
+      .platform-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-left">
+        <button class="hamburger-btn" id="openMenuBtn" aria-label="Меню розділів" title="Усі розділи сайту">☰</button>
+        <a class="brand-link" onclick="switchView('home')">
+          <div class="brand-logo-wrap">
+            <img data-lapia-img="logo" alt="LAPIA логотип" />
+            <span class="brand-wordmark">LAPIA</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="Основна навігація">
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">Головна</button>
+        <button class="nav-btn" data-view="catalog" onclick="switchView('catalog')">Каталог</button>
+        <button class="nav-btn" data-view="dogs" onclick="switchView('dogs')">Для собак</button>
+        <button class="nav-btn" data-view="about" onclick="switchView('about')">Про LAPIA</button>
+        <button class="nav-btn" data-view="yuki" onclick="switchView('yuki')">Yuki</button>
+        <button class="nav-btn" data-view="blog" onclick="switchView('blog')">Блог</button>
+        <button class="nav-btn" data-view="delivery" onclick="switchView('delivery')">Доставка і оплата</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" onclick="toggleSearchStrip()" title="Пошук" aria-label="Пошук">🔍</button>
+        <button class="icon-btn" onclick="switchView('favorites')" title="Обране" aria-label="Обране">
+          ♡ <span class="badge-count" id="favBadge">0</span>
+        </button>
+        <button class="icon-btn" onclick="openCartDrawer()" title="Кошик" aria-label="Кошик">
+          🛍️ <span class="badge-count" id="cartBadge">0</span>
+        </button>
+        <button class="icon-btn" onclick="switchView('account')" title="Особистий кабінет" aria-label="Кабінет">👤</button>
+      </div>
+    </div>
+
+    <!-- Brand Platform & Strategy Quick Bar -->
+    <div class="brand-subnav">
+      <div class="brand-subnav-inner">
+        <span class="subnav-label">LAPIA · Для життя, яке ми ділимо</span>
+        <div class="subnav-pills">
+          <button class="subnav-pill" data-view="about" onclick="switchView('about')">Місія та легенда</button>
+          <button class="subnav-pill" data-view="brandbook" onclick="switchView('brandbook')">Фірмовий стиль (Бренд-бук)</button>
+          <button class="subnav-pill" data-view="yuki" onclick="switchView('yuki')">Маскот Юкі</button>
+          <button class="subnav-pill" data-view="campaign" onclick="switchView('campaign')">Рекламна кампанія та SMM</button>
+          <button class="subnav-pill" data-view="positioning" onclick="switchView('positioning')">Позиціонування та споживач</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-bar-strip" id="searchStrip">
+      <div class="search-bar-inner">
+        <input type="search" id="globalSearchInput" placeholder="Пошук товарів LAPIA: органайзер, миска, лежанка, повідець..." oninput="handleSearchInput(this.value)" />
+        <button class="btn-outline" onclick="toggleSearchStrip()">Закрити</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ======================================================================
+         1. ГОЛОВНА
+         ====================================================================== -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-section">
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="eyebrow">LAPIA — ДЛЯ ЖИТТЯ, ЯКЕ МИ ДІЛИМО</span>
+            <h1 class="hero-title" id="heroTitle">Один світ<br />на двох</h1>
+            <p class="hero-subtitle" id="heroSubtitle">Продумані товари для щасливого життя з улюбленцями</p>
+            <div class="btn-row">
+              <button class="btn-primary" onclick="switchView('catalog')">Перейти до каталогу →</button>
+              <button class="btn-outline" onclick="switchView('campaign')">Кампанія LAPIA</button>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img id="heroSlideImg" data-lapia-img="yuki" alt="Yuki — компаньйон LAPIA" />
+          </div>
+
+          <div class="hero-dots" aria-label="Слайди банера">
+            <button class="hero-dot active" onclick="setHeroSlide(0)" aria-label="Слайд 1"></button>
+            <button class="hero-dot" onclick="setHeroSlide(1)" aria-label="Слайд 2"></button>
+            <button class="hero-dot" onclick="setHeroSlide(2)" aria-label="Слайд 3"></button>
+          </div>
+
+          <button class="yuki-chip-card" onclick="switchView('yuki')">
+            <span class="yuki-chip-title">Зустрічайте Yuki — нашого маленького компаньйона</span>
+            <span>♡</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Category Cards Row -->
+      <div class="section-block">
+        <div class="categories-grid">
+          <button class="category-tile" onclick="openCategory('dogs')">
+            <img data-lapia-img="leash" alt="Для собак" />
+            <div class="category-tile-inner">
+              <span>Для собак</span>
+              <span class="tile-arrow">→</span>
+            </div>
+          </button>
+
+          <button class="category-tile" onclick="openCategory('cats')">
+            <img data-lapia-img="bed" alt="Для котів" />
+            <div class="category-tile-inner">
+              <span>Для котів</span>
+              <span class="tile-arrow">→</span>
+            </div>
+          </button>
+
+          <button class="category-tile" onclick="openCategory('home')">
+            <img data-lapia-img="ready" alt="Дім та організація" />
+            <div class="category-tile-inner">
+              <span>Дім та організація</span>
+              <span class="tile-arrow">→</span>
+            </div>
+          </button>
+
+          <button class="category-tile" onclick="openCategory('universal')">
+            <img data-lapia-img="feederOlive" alt="Універсальні товари" />
+            <div class="category-tile-inner">
+              <span>Універсальні товари</span>
+              <span class="tile-arrow">→</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Новинки -->
+      <div class="section-top">
+        <h2 class="section-heading">Новинки</h2>
+        <button class="link-action" onclick="switchView('catalog')">Всі товари →</button>
+      </div>
+
+      <div class="products-grid" id="newProductsGrid"></div>
+
+      <!-- Місія бренду (Mission) -->
+      <div class="mission-banner">
+        <span class="eyebrow">МІСІЯ БРЕНДУ (MISSION)</span>
+        <p class="mission-quote">
+          «Місія LAPIA полягає у створенні продуманих продуктів для повсякденного життя з домашніми улюбленцями, які поєднують функціональність, естетику та турботу, допомагаючи зробити спільний простір і щоденні моменти комфортнішими.»
+        </p>
+        <div class="btn-row" style="margin-top:20px;">
+          <button class="btn-terracotta" onclick="switchView('about')">Історія та легенда бренду →</button>
+          <button class="btn-outline" onclick="switchView('brandbook')">Бренд-бук і палітра</button>
+        </div>
+      </div>
+
+      <!-- 5 Цінностей LAPIA -->
+      <div class="info-panel">
+        <span class="eyebrow">ЦІННОСТІ БРЕНДУ</span>
+        <h2 class="section-heading">Цінності LAPIA</h2>
+        <div class="values-grid">
+          <div class="value-item">
+            <div class="value-num">01</div>
+            <div class="value-name">Турбота</div>
+            <p class="value-text">Уважне ставлення до потреб домашніх улюбленців та їхніх власників. Створення продуктів, які демонструють турботу в повсякденних дрібницях.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-num">02</div>
+            <div class="value-name">Комфорт</div>
+            <p class="value-text">Прагнення зробити спільне життя людини й улюбленця зручнішим, простішим і приємнішим.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-num">03</div>
+            <div class="value-name">Естетика</div>
+            <p class="value-text">Поєднання практичності та привабливого дизайну, щоб товари для улюбленців гармонійно доповнювали домашній простір.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-num">04</div>
+            <div class="value-name">Продуманість</div>
+            <p class="value-text">Увага до деталей, функціональності та реальних потреб, які виникають у щоденному житті з домашніми тваринами.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-num">05</div>
+            <div class="value-name">Близькість</div>
+            <p class="value-text">Цінність емоційного зв’язку між людиною та улюбленцем, спільних моментів і життя, яке вони ділять разом.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. КАТАЛОГ
+         ====================================================================== -->
+    <section id="view-catalog" class="view-section">
+      <div class="section-top" style="margin-top: 8px;">
+        <h2 class="section-heading">Каталог товарів</h2>
+        <span id="catalogCountLabel" class="product-meta"></span>
+      </div>
+
+      <div class="filter-row">
+        <div class="chips-group" id="categoryChips">
+          <button class="chip-btn active" data-cat="all" onclick="setCatalogCategory('all', this)">Усі</button>
+          <button class="chip-btn" data-cat="dogs" onclick="setCatalogCategory('dogs', this)">Для собак</button>
+          <button class="chip-btn" data-cat="cats" onclick="setCatalogCategory('cats', this)">Для котів</button>
+          <button class="chip-btn" data-cat="home" onclick="setCatalogCategory('home', this)">Дім та організація</button>
+          <button class="chip-btn" data-cat="universal" onclick="setCatalogCategory('universal', this)">Універсальні</button>
+        </div>
+
+        <select id="catalogSortSelect" onchange="renderCatalogGrid()" style="height:36px; border-radius:999px; border:1px solid var(--border); padding:0 14px; background:var(--surface);">
+          <option value="featured">За популярністю</option>
+          <option value="price-asc">Ціна: від нижчої</option>
+          <option value="price-desc">Ціна: від вищої</option>
+        </select>
+      </div>
+
+      <div class="products-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         3. ДЛЯ СОБАК
+         ====================================================================== -->
+    <section id="view-dogs" class="view-section">
+      <div class="info-panel">
+        <div class="two-col">
+          <div>
+            <span class="eyebrow">НАПРЯМ ДЛЯ СОБАК</span>
+            <h2 class="section-heading">Для собак</h2>
+            <p style="color: var(--muted);">На початковому етапі основною аудиторією першого продукту — настінного органайзера LAPIA READY — є власники собак, які прагнуть зручно організувати зберігання речей для прогулянок і підтримувати порядок удома.</p>
+            <button class="btn-primary" onclick="openCategory('dogs')">Переглянути товари для собак →</button>
+          </div>
+          <img class="frame-img" data-lapia-img="leash" alt="Аксесуари для собак LAPIA" />
+        </div>
+      </div>
+      <div class="products-grid section-block" id="dogsGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         4. ПРО LAPIA: МІСІЯ, ІСТОРІЯ ТА ЛЕГЕНДА БРЕНДУ, 5 ЦІННОСТЕЙ
+         ====================================================================== -->
+    <section id="view-about" class="view-section">
+      <div class="mission-banner" style="margin-top: 8px;">
+        <span class="eyebrow">МІСІЯ БРЕНДУ (MISSION)</span>
+        <p class="mission-quote">
+          Місія LAPIA полягає у створенні продуманих продуктів для повсякденного життя з домашніми улюбленцями, які поєднують функціональність, естетику та турботу, допомагаючи зробити спільний простір і щоденні моменти комфортнішими.
+        </p>
+      </div>
+
+      <div class="info-panel">
+        <div class="two-col" style="align-items: start;">
+          <div>
+            <span class="eyebrow eyebrow-terracotta">BRAND STORY &amp; LEGEND</span>
+            <h2 class="section-heading" style="margin-bottom: 16px;">Історія та легенда бренду</h2>
+            <div class="story-paragraphs">
+              <p>Ідея LAPIA виникла з власного досвіду життя з домашніми улюбленцями. Засновники бренду помітили, що поява тварини в домі змінює звичний побут: з'являються нові потреби, речі та щоденні турботи, які поступово стають невіддільною частиною спільного життя.</p>
+              <p>Водночас хотілося, щоб усе необхідне для домашніх улюбленців було не лише функціональним, а й естетичним, продуманим та гармонійно вписувалося в простір оселі. Саме з такого спостереження виникла ідея створювати продукти, які враховують потреби всіх мешканців дому.</p>
+              <p>Першим кроком до реалізації цієї ідеї став напрям організації простору та зберігання речей для домашніх улюбленців. Проте LAPIA від самого початку задумувався ширше — як бренд, що розвиватиме різні категорії продуктів для комфортного спільного життя людей і тварин.</p>
+              <p>Так сформувалася філософія LAPIA: створювати продумані рішення для життя, яке ми ділимо зі своїми домашніми улюбленцями, адже турбота проявляється не лише у великих вчинках, а й у повсякденних деталях.</p>
+            </div>
+            <div class="btn-row" style="margin-top: 20px;">
+              <button class="btn-primary" onclick="switchView('brandbook')">Фірмовий стиль (Бренд-бук) →</button>
+              <button class="btn-outline" onclick="switchView('positioning')">Стратегія позиціонування</button>
+            </div>
+          </div>
+
+          <div style="display:grid; gap:16px;">
+            <img class="frame-img" data-lapia-img="ready" alt="Перший продукт LAPIA — настінний органайзер" />
+            <div class="value-item">
+              <span class="eyebrow">СУТНІСТЬ ТА СЛОГАН</span>
+              <div class="value-name">«Один світ на двох»</div>
+              <p class="value-text">Затверджений слоган: <strong>«LAPIA — Для життя, яке ми ділимо»</strong>. Обидва формулювання підкреслюють спільний простір, близькість і повсякденне життя людини та домашнього улюбленця.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-panel">
+        <span class="eyebrow">5 ЦІННОСТЕЙ LAPIA</span>
+        <h2 class="section-heading">Фундамент бренду</h2>
+        <div class="values-grid">
+          <div class="value-item">
+            <div class="value-num">01</div>
+            <div class="value-name">Турбота</div>
+            <p class="value-text">Уважне ставлення до потреб домашніх улюбленців та їхніх власників. Створення продуктів, які демонструють турботу в повсякденних дрібницях.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-num">02</div>
+            <div class="value-name">Комфорт</div>
+            <p class="value-text">Прагнення зробити спільне життя людини й улюбленця зручнішим, простішим і приємнішим.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-num">03</div>
+            <div class="value-name">Естетика</div>
+            <p class="value-text">Поєднання практичності та привабливого дизайну, щоб товари для улюбленців гармонійно доповнювали домашній простір.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-num">04</div>
+            <div class="value-name">Продуманість</div>
+            <p class="value-text">Увага до деталей, функціональності та реальних потреб, які виникають у щоденному житті з домашніми тваринами.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-num">05</div>
+            <div class="value-name">Близькість</div>
+            <p class="value-text">Цінність емоційного зв’язку між людиною та улюбленцем, спільних моментів і життя, яке вони ділять разом.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. ФІРМОВИЙ СТИЛЬ / БРЕНД-БУК (BRAND BOOK)
+         ====================================================================== -->
+    <section id="view-brandbook" class="view-section">
+      <div class="info-panel" style="margin-top: 8px;">
+        <span class="eyebrow">BRAND BOOK · ВІЗУАЛЬНА ІДЕНТИЧНІСТЬ</span>
+        <h2 class="section-heading">Фірмовий стиль LAPIA</h2>
+        <p style="color: var(--muted); max-width: 680px;">Демонстрація візуальної ідентичності бренду: логотип, органічний знак, затверджена палітра з 4 кольорів та система типографіки.</p>
+
+        <!-- Logo & Symbol -->
+        <div class="two-col" style="margin-top: 20px;">
+          <div class="value-item">
+            <span class="eyebrow">01 / ЛОГОТИП БРЕНДУ</span>
+            <div style="height: 170px; background: var(--surface); border-radius: 12px; display: grid; place-items: center; padding: 16px; border: 1px solid var(--border); margin-bottom: 12px;">
+              <img data-lapia-img="logo" alt="Основний логотип LAPIA" style="max-height: 130px; max-width: 100%; object-fit: contain;" />
+            </div>
+            <div class="value-name">Основний логотип LAPIA</div>
+            <p class="value-text">Використовується на світлому фоні теплого бежевого відтінку (#E9DFD0) у контрастному глибокому графітово-зеленому виконанні (#353A35).</p>
+          </div>
+
+          <div class="value-item">
+            <span class="eyebrow">02 / ФІРМОВИЙ ЗНАК</span>
+            <div style="height: 170px; background: var(--surface); border-radius: 12px; display: grid; place-items: center; padding: 16px; border: 1px solid var(--border); margin-bottom: 12px;">
+              <img data-lapia-img="symbol" alt="Фірмовий знак LAPIA" style="max-height: 130px; max-width: 100%; object-fit: contain;" />
+            </div>
+            <div class="value-name">Символ та нашивка на виробах</div>
+            <p class="value-text">Компактний знак для текстильних бирок, фурнітури, пакування та аватарів у соціальних мережах.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand Color Palette & Rationale -->
+      <div class="info-panel">
+        <span class="eyebrow">03 / ФІРМОВІ КОЛЬОРИ ТА ОБҐРУНТУВАННЯ</span>
+        <h2 class="section-heading">Кольорова палітра (натисніть, щоб скопіювати HEX)</h2>
+
+        <div class="palette-grid">
+          <div class="color-card">
+            <div class="color-swatch-top" style="background: #E9DFD0; color: #353A35;" onclick="copyColorHex('#E9DFD0')">
+              <span class="color-role-pill" style="background: rgba(53,58,53,0.1);">Основний</span>
+              <div class="color-hex-row">
+                <span>#E9DFD0</span>
+                <span>Копіювати</span>
+              </div>
+            </div>
+            <div class="color-card-body">
+              <div class="color-card-title">Теплий бежевий</div>
+              <p class="value-text">Теплий бежевий — створює відчуття затишку та легкості. Може стати основою візуальної комунікації й добре поєднуватиметься з різними стилями інтер'єру.</p>
+            </div>
+          </div>
+
+          <div class="color-card">
+            <div class="color-swatch-top" style="background: #7D8064; color: #FAF6F0;" onclick="copyColorHex('#7D8064')">
+              <span class="color-role-pill">Додатковий</span>
+              <div class="color-hex-row">
+                <span>#7D8064</span>
+                <span>Копіювати</span>
+              </div>
+            </div>
+            <div class="color-card-body">
+              <div class="color-card-title">Приглушений оливковий</div>
+              <p class="value-text">Приглушений оливковий — асоціюється з природністю, спокоєм і турботою. Додає палітрі виразності, не роблячи її надто яскравою.</p>
+            </div>
+          </div>
+
+          <div class="color-card">
+            <div class="color-swatch-top" style="background: #353A35; color: #E9DFD0;" onclick="copyColorHex('#353A35')">
+              <span class="color-role-pill">Контрастний</span>
+              <div class="color-hex-row">
+                <span>#353A35</span>
+                <span>Копіювати</span>
+              </div>
+            </div>
+            <div class="color-card-body">
+              <div class="color-card-title">Глибокий графітово-зелений</div>
+              <p class="value-text">Глибокий графітово-зелений — забезпечує контрастність і може використовуватися для текстів, логотипу та окремих графічних елементів.</p>
+            </div>
+          </div>
+
+          <div class="color-card">
+            <div class="color-swatch-top" style="background: #C47D5A; color: #FAF6F0;" onclick="copyColorHex('#C47D5A')">
+              <span class="color-role-pill">Акцентний</span>
+              <div class="color-hex-row">
+                <span>#C47D5A</span>
+                <span>Копіювати</span>
+              </div>
+            </div>
+            <div class="color-card-body">
+              <div class="color-card-title">Теракотовий</div>
+              <p class="value-text">Теракотовий — виступає акцентним кольором, який додає теплоти та допомагає зробити візуальний образ більш впізнаваним.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typography Specimen -->
+      <div class="info-panel">
+        <span class="eyebrow">04 / ТИПОГРАФІКА (TYPOGRAPHY)</span>
+        <h2 class="section-heading">Шрифтова система LAPIA</h2>
+        <div class="typo-grid">
+          <div class="typo-specimen">
+            <span class="typo-tag">Headlines · Cormorant Garamond (Serif)</span>
+            <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 38px; line-height: 1.08; color: var(--ink); margin-bottom: 8px;">
+              Один світ на двох.<br /><em>Для життя, яке ми ділимо.</em>
+            </div>
+            <p class="value-text">Використовується для заголовків сторінок, слоганів та акцентних редакційних фраз.</p>
+          </div>
+
+          <div class="typo-specimen">
+            <span class="typo-tag">Body Text · Manrope (Sans-Serif, 15px / 1.55)</span>
+            <p style="font-size: 15px; color: var(--ink); margin: 0 0 10px;">
+              Продумані рішення для дому та прогулянок поєднують спокійну естетику інтер'єру й щоденну зручність для власника та улюбленця.
+            </p>
+            <p class="value-text">Основний набірний текст забезпечує високу читабельність у статтях, таблицях і картках.</p>
+          </div>
+
+          <div class="typo-specimen">
+            <span class="typo-tag">Captions · Manrope Uppercase (11px, +0.14em)</span>
+            <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive); margin-bottom: 8px;">
+              LAPIA HOME · ОРГАНІЗАЦІЯ ПРОСТОРУ · КОЛЕКЦІЯ 2026
+            </div>
+            <p class="value-text">Підписи категорій, бейджі, позначки кольорів та метадані карток.</p>
+          </div>
+
+          <div class="typo-specimen">
+            <span class="typo-tag">Product Descriptions · Картка товару</span>
+            <div style="font-weight: 700; font-size: 15px; margin-bottom: 4px;">Настінний органайзер LAPIA READY</div>
+            <p style="font-size: 13px; color: var(--muted); margin: 0 0 8px;">
+              Компактне зберігання повідця, пакетів для прогулянок, ласощів та аксесуарів біля вхідних дверей.
+            </p>
+            <strong style="font-size: 14px; color: var(--terracotta);">1 850 грн</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. ОПИС МАСКОТА ЮКІ (YUKI)
+         ====================================================================== -->
+    <section id="view-yuki" class="view-section">
+      <div class="info-panel" style="margin-top: 8px;">
+        <div class="two-col">
+          <img class="frame-img" data-lapia-img="yuki" alt="Персонаж Юкі — маскот LAPIA" />
+          <div>
+            <span class="eyebrow eyebrow-terracotta">БРЕНД-ПЕРСОНАЖ ТА МАСКОТ</span>
+            <h2 class="section-heading" style="margin-bottom: 12px;">Знайомтеся: Юкі (Yuki)</h2>
+            <p style="color: var(--ink); font-size: 15px; margin-bottom: 14px;">
+              Юкі — фірмовий маскот і маленький домашній компаньйон LAPIA, створений як теплий емоційний місток між брендом, власниками тварин та їхніми улюбленцями.
+            </p>
+            <div class="btn-row">
+              <button class="btn-primary" onclick="switchView('campaign')">Роль Юкі в кампанії →</button>
+              <button class="btn-outline" onclick="switchView('catalog')">Товари LAPIA</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="yuki-pillars-grid">
+          <div class="value-item">
+            <div class="value-num">01 · ХТО ТАКИЙ ЮКІ</div>
+            <div class="value-name">Хто такий Юкі</div>
+            <p class="value-text">Маленький затишний компаньйон бренду LAPIA, який уособлює домашнього улюбленця — повноправного мешканця оселі, з яким ми ділимо спільний простір і щоденні ритуали.</p>
+          </div>
+
+          <div class="value-item">
+            <div class="value-num">02 · ХАРАКТЕР</div>
+            <div class="value-name">Характер Юкі</div>
+            <p class="value-text">Допитливий, спокійний, доброзичливий і уважний до деталей. Юкі любить домашній затишок, м'які пледи та порядок, коли все необхідне для прогулянок і відпочинку завжди поруч.</p>
+          </div>
+
+          <div class="value-item">
+            <div class="value-num">03 · ВІЗУАЛЬНІ ОСОБЛИВОСТІ</div>
+            <div class="value-name">Візуальні риси</div>
+            <p class="value-text">М'яка оливково-бежева шерсть у фірмовій палітрі LAPIA, великі виразні теплі очі, пухнасті хвостики та делікатна золота сережка на вушку як впізнаваний дизайнерський акцент.</p>
+          </div>
+
+          <div class="value-item">
+            <div class="value-num">04 · ЗВ'ЯЗОК ІЗ LAPIA</div>
+            <div class="value-name">Зв'язок із брендом</div>
+            <p class="value-text">Кольори та фактури образу Юкі безпосередньо повторюють естетику продуктів LAPIA — природний оливковий, теплий кремово-бежевий та затишні текстильні поверхні інтер'єру.</p>
+          </div>
+
+          <div class="value-item" style="grid-column: span 2;">
+            <div class="value-num">05 · РОЛЬ У КОМУНІКАЦІЇ</div>
+            <div class="value-name">Роль Юкі в комунікації бренду</div>
+            <p class="value-text">Юкі виступає провідником у світі LAPIA: знайомить аудиторію з новинками, ділиться порадами про комфортний побут, додає емоційної теплоти контенту в Instagram і TikTok та формує впізнаваний характер бренду.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. РЕКЛАМНА КАМПАНІЯ ТА SMM-СТРАТЕГІЯ (INTERACTIVE PRESENTATION)
+         ====================================================================== -->
+    <section id="view-campaign" class="view-section">
+      <!-- Interactive Pre-Launch Presentation Header -->
+      <div class="campaign-hero-card" style="margin-top: 8px;">
+        <div>
+          <span class="status-pill">● Запланована кампанія · Pre-launch презентація</span>
+          <span class="eyebrow eyebrow-terracotta">КОНЦЕПЦІЯ ТА ЦЕНТРАЛЬНЕ ПОВІДОМЛЕННЯ</span>
+          <h1 class="hero-title" style="font-size: clamp(38px, 4.6vw, 58px); margin-bottom: 10px;">«Один світ на двох.»</h1>
+          <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-style: italic; color: var(--ink); margin: 0 0 14px;">
+            «Комфорт спільного життя починається з продуманих деталей.»
+          </p>
+          <p style="font-size: 14.5px; color: var(--ink); margin: 0 0 16px;">
+            <strong>Повідомлення кампанії:</strong> LAPIA створює продумані продукти, які роблять повсякденне життя з домашніми улюбленцями комфортнішим, функціональнішим та естетично привабливим.
+          </p>
+          <p style="font-size: 13.5px; color: var(--muted); margin: 0;">
+            Запланована SMM-комунікація розроблена для побудови впізнаваності бренду, формування емоційного зв'язку, знайомства аудиторії з першим продуктом (настінним органайзером) та об'єднання спільноти власників домашніх улюбленців.
+          </p>
+        </div>
+
+        <div>
+          <div style="background: var(--surface); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow);">
+            <img class="frame-img" data-lapia-img="ready" alt="Рекламний візуал першого продукту LAPIA у сучасному інтер'єрі" style="max-height: 310px;" />
+            <div style="padding: 10px 4px 2px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <span style="font-size: 12px; font-weight: 600;">Рекламний візуал · Перший продукт в інтер'єрі</span>
+              <span style="font-size: 11px; color: var(--terracotta); font-weight: 700;">LAPIA READY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Approved Content Directions -->
+      <div class="info-panel">
+        <span class="eyebrow">5 ЗАТВЕРДЖЕНИХ НАПРЯМІВ КОМУНІКАЦІЇ</span>
+        <h2 class="section-heading">Контент-напрями запланованої кампанії</h2>
+        <p class="product-meta">Натисніть на будь-яку картку напряму, щоб побачити фокус запланованої комунікації.</p>
+
+        <div class="campaign-directions-grid" id="campaignDirectionsGrid">
+          <div class="direction-card active" onclick="selectDirection(0, this)">
+            <div class="direction-thumb"><img data-lapia-img="yuki" alt="Спільні моменти" /></div>
+            <div class="direction-body">
+              <div class="value-num">01</div>
+              <div class="value-name" style="font-size: 20px;">Спільні моменти</div>
+              <p class="value-text">Теплі щоденні ритуали людини й улюбленця вдома та на прогулянках.</p>
+            </div>
+          </div>
+
+          <div class="direction-card" onclick="selectDirection(1, this)">
+            <div class="direction-thumb"><img data-lapia-img="ready" alt="Турбота в деталях" /></div>
+            <div class="direction-body">
+              <div class="value-num">02</div>
+              <div class="value-name" style="font-size: 20px;">Турбота в деталях</div>
+              <p class="value-text">Як продумані дрібниці роблять підготовку до виходу спокійною і швидкою.</p>
+            </div>
+          </div>
+
+          <div class="direction-card" onclick="selectDirection(2, this)">
+            <div class="direction-thumb"><img data-lapia-img="feederWood" alt="Краса комфорту" /></div>
+            <div class="direction-body">
+              <div class="value-num">03</div>
+              <div class="value-name" style="font-size: 20px;">Краса комфорту</div>
+              <p class="value-text">Гармонійне поєднання речей для тварин із естетикою сучасного інтер'єру.</p>
+            </div>
+          </div>
+
+          <div class="direction-card" onclick="selectDirection(3, this)">
+            <div class="direction-thumb"><img data-lapia-img="leash" alt="Продумана функціональність" /></div>
+            <div class="direction-body">
+              <div class="value-num">04</div>
+              <div class="value-name" style="font-size: 20px;">Продумана функціональність</div>
+              <p class="value-text">Практичність, зручний доступ до аксесуарів та порядок біля входу.</p>
+            </div>
+          </div>
+
+          <div class="direction-card" onclick="selectDirection(4, this)">
+            <div class="direction-thumb"><img data-lapia-img="bed" alt="Життя разом як історія" /></div>
+            <div class="direction-body">
+              <div class="value-num">05</div>
+              <div class="value-name" style="font-size: 20px;">Життя разом як історія</div>
+              <p class="value-text">Щирі історії власників, участь маскота Юкі та формування ком'юніті.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="format-preview-box" id="directionHighlightBox">
+          <strong>01. Спільні моменти:</strong> Візуальні історії про ранкові збори, повернення додому та тихий вечірній відпочинок разом, де предмети LAPIA природно підтримують близькість між людиною й улюбленцем.
+        </div>
+      </div>
+
+      <!-- Social Media Platforms & Planned Formats -->
+      <div class="info-panel">
+        <span class="eyebrow">ПЛАТФОРМИ ТА ЗАПЛАНОВАНІ ФОРМАТИ</span>
+        <h2 class="section-heading">Соціальні мережі та контент-формати</h2>
+
+        <div class="platform-cards">
+          <div class="value-item">
+            <span class="eyebrow eyebrow-terracotta">ПЛАТФОРМА 01 · INSTAGRAM</span>
+            <div class="value-name">Instagram (@lapia.pet)</div>
+            <p class="value-text">Візуальна вітрина естетики LAPIA: знайомство з першим продуктом в інтер'єрі, каруселі про порядок вдома, інтерактивні опитування у Stories та теплі історії за участі Юкі.</p>
+          </div>
+
+          <div class="value-item">
+            <span class="eyebrow eyebrow-terracotta">ПЛАТФОРМА 02 · TIKTOK</span>
+            <div class="value-name">TikTok (@lapia.pet)</div>
+            <p class="value-text">Динамічні відео реального побуту власників собак: сценарії зборів на прогулянку, демонстрація ергономіки органайзера, закулісся створення бренду та співпраця з пет-блогерами.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <span class="eyebrow">ЗАПЛАНОВАНІ ФОРМАТИ КОНТЕНТУ (НАТИСНІТЬ ДЛЯ ПЕРЕГЛЯДУ)</span>
+          <div class="format-chips" id="smmFormatChips">
+            <button class="format-chip active" onclick="selectSmmFormat('Reels', this)">Reels</button>
+            <button class="format-chip" onclick="selectSmmFormat('Stories', this)">Stories</button>
+            <button class="format-chip" onclick="selectSmmFormat('Posts', this)">Posts</button>
+            <button class="format-chip" onclick="selectSmmFormat('Product demonstrations', this)">Product demonstrations</button>
+            <button class="format-chip" onclick="selectSmmFormat('Lifestyle content', this)">Lifestyle content</button>
+            <button class="format-chip" onclick="selectSmmFormat('Interactive content', this)">Interactive content</button>
+            <button class="format-chip" onclick="selectSmmFormat('UGC', this)">UGC</button>
+            <button class="format-chip" onclick="selectSmmFormat('Influencer collaborations', this)">Influencer collaborations</button>
+          </div>
+          <div class="format-preview-box" id="smmFormatDetail">
+            <strong>Reels:</strong> Заплановані короткі вертикальні відео «До / Після організації передпокою» та естетичні ранкові рутини з улюбленцем під центральним меседжем «Один світ на двох».
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. СТРАТЕГІЯ ПОЗИЦІОНУВАННЯ БРЕНДУ ТА ІНФОРМАЦІЯ ПРО СПОЖИВАЧА
+         ====================================================================== -->
+    <section id="view-positioning" class="view-section">
+      <div class="info-panel" style="margin-top: 8px;">
+        <span class="eyebrow">BRAND POSITIONING &amp; CONSUMER INSIGHTS</span>
+        <h2 class="section-heading" style="margin-bottom: 12px;">Стратегія позиціонування та портрет споживача</h2>
+        <p style="font-size: 15px; color: var(--ink); max-width: 920px; margin: 0 0 20px;">
+          Основою позиціонування LAPIA є поєднання функціональності, естетики та турботи про комфорт спільного життя людини й домашнього улюбленця. На відміну від пропозицій, орієнтованих переважно на практичне призначення окремих аксесуарів або універсальні рішення для зберігання, бренд прагне створювати продумані PET-продукти, які враховують потреби тварин, їхніх власників та особливості домашнього простору.
+        </p>
+
+        <!-- Target Consumer Cards -->
+        <div class="two-col" style="align-items: stretch;">
+          <div class="value-item">
+            <span class="eyebrow eyebrow-terracotta">ЦІЛЬОВИЙ СПОЖИВАЧ · ЗАГАЛЬНИЙ ПОРТРЕТ</span>
+            <div class="value-name">Власники, для яких улюбленець — частина сім'ї</div>
+            <p class="value-text">Бренд працює на PET-ринку та орієнтується на власників домашніх тварин, які сприймають їх як частину сім'ї, піклуються про їхній комфорт і цінують естетику повсякденного життя та гармонію домашнього простору.</p>
+          </div>
+
+          <div class="value-item">
+            <span class="eyebrow eyebrow-terracotta">ПОЧАТКОВИЙ ФОКУС · ПЕРШИЙ ПРОДУКТ</span>
+            <div class="value-name">Власники собак та порядок біля входу</div>
+            <p class="value-text">На початковому етапі основною аудиторією першого продукту — настінного органайзера — є власники собак, які прагнуть зручно організувати зберігання речей для прогулянок (повідець, пакети, ласощі, серветки) і підтримувати порядок удома.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full 10-Row Strategic Q&A Matrix -->
+      <div class="info-panel">
+        <span class="eyebrow">СТРАТЕГІЧНА МАТРИЦЯ ПОЗИЦІОНУВАННЯ</span>
+        <h2 class="section-heading">Ключові відповіді про позиціонування, продукт і конкурентів</h2>
+
+        <div class="qa-table-wrap">
+          <table class="qa-table">
+            <thead>
+              <tr>
+                <th>Запитання</th>
+                <th>Відповідь</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Як позиціонувати бренд на тлі конкурентів?</td>
+                <td>LAPIA позиціонується як український PET lifestyle-бренд, що створює функціональні та естетичні товари для повсякденного життя з домашніми улюбленцями. Основний акцент робиться на поєднанні практичності продукції, продуманого дизайну та комфорту спільного побуту людини й тварини.</td>
+              </tr>
+              <tr>
+                <td>Хто є конкурентами?</td>
+                <td>Серед основних конкурентів та аналогів можна виділити PALOPA, зокрема органайзер Jari, українських продавців органайзерів на Prom.ua, зокрема Family Craft, а також Zee.Dog і Vascito, які пропонують товари для зберігання та організації аксесуарів домашніх тварин.</td>
+              </tr>
+              <tr>
+                <td>Хто є цільовим споживачем або галуззю?</td>
+                <td>Бренд працює на PET-ринку та орієнтується на власників домашніх тварин, які сприймають їх як частину сім'ї, піклуються про їхній комфорт і цінують естетику повсякденного життя. На початковому етапі основною аудиторією першого продукту — настінного органайзера — є власники собак, які прагнуть зручно організувати зберігання речей для прогулянок і підтримувати порядок удома.</td>
+              </tr>
+              <tr>
+                <td>Що ви намагаєтеся повідомити?</td>
+                <td>LAPIA прагне донести ідею спільного життя людини та домашнього улюбленця, у якому важливі комфорт обох, турбота, продуманість деталей та естетика простору. Продукти бренду мають не просто виконувати практичну функцію, а й робити щоденне життя з домашніми тваринами зручнішим.</td>
+              </tr>
+              <tr>
+                <td>Які наші слогани?</td>
+                <td>Основна ідея бренду виражена в його сутності — «Один світ на двох». Затверджений слоган: «LAPIA — Для життя, яке ми ділимо». Обидва формулювання підкреслюють спільний простір, близькість і повсякденне життя людини та домашнього улюбленця.</td>
+              </tr>
+              <tr>
+                <td>Чому розпочали цей бізнес?</td>
+                <td>Ідея створення LAPIA виникла з бажання розробити власний український PET-бренд із можлистю поступового розвитку та розширення асортименту. Цей напрям дає змогу почати з одного продукту, перевірити попит і надалі розвивати бренд у різних категоріях товарів для домашніх улюбленців. Важливим було також створення власного продукту, а не побудова бізнесу виключно на перепродажі готових товарів.</td>
+              </tr>
+              <tr>
+                <td>Як проєктується та створюється продукт або послуга?</td>
+                <td>Розроблення продукції передбачає вивчення потреб власників домашніх тварин, аналіз наявних рішень на ринку та пошук можливостей зробити повсякденний побут зручнішим. Першим продуктом бренду стане настінний органайзер для зберігання речей, необхідних під час прогулянок із собакою. Основну увагу під час його розроблення приділено функціональності, компактності, зручності використання та відповідності потребам споживачів. Конкретні матеріали й конструктивні рішення визначатимуться на наступних етапах розроблення продукту.</td>
+              </tr>
+              <tr>
+                <td>У чому полягає унікальність товару чи послуги?</td>
+                <td>Особливість пропозиції LAPIA полягає у створенні спеціалізованих товарів для повсякденного життя з домашніми улюбленцями, які поєднують практичне призначення та естетичний вигляд. Перший продукт бренду допомагатиме організувати зберігання речей для прогулянок із собакою в одному місці, підтримувати порядок і забезпечувати швидкий доступ до необхідних аксесуарів.</td>
+              </tr>
+              <tr>
+                <td>Як зараз позиціонується бренд?</td>
+                <td>LAPIA перебуває на етапі формування та підготовки до виходу на ринок. Бренд розробляється як український PET lifestyle-бренд, що створюватиме функціональні, продумані та естетичні товари для домашніх улюбленців і їхніх власників. Початковим напрямом стане HOME, проте надалі передбачається розширення асортименту.</td>
+              </tr>
+              <tr>
+                <td>Як конкуренти позиціонують свої бренди?</td>
+                <td>PALOPA акцентує увагу на функціональності та сучасному дизайні товарів для домашніх тварин. Продавці на Prom.ua, зокрема Family Craft, переважно зосереджуються на практичності, доступності та можливості персоналізації органайзерів. Zee.Dog пропонує спеціалізовані аксесуари, зокрема настінні тримачі для повідців, а Vascito — функціональні рішення для організації та зберігання речей. LAPIA прагне об'єднати практичність таких товарів із продуманим дизайном та увагою до естетики спільного простору.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. БЛОГ
+         ====================================================================== -->
+    <section id="view-blog" class="view-section">
+      <div class="info-panel" style="margin-top: 8px;">
+        <span class="eyebrow">LAPIA JOURNAL</span>
+        <h2 class="section-heading" style="margin-bottom:16px;">Блог LAPIA</h2>
+        <div class="two-col">
+          <div class="value-item">
+            <img class="frame-img" data-lapia-img="ready" alt="Органайзер LAPIA READY" style="max-height:210px; margin-bottom:12px;" />
+            <h3 style="font-size:22px;">Як організувати передпокій для прогулянок</h3>
+            <p class="value-text">Повідець, пакети, ласощі та серветки на одному місці — щоб вихід з дому займав лічені секунди.</p>
+          </div>
+          <div class="value-item">
+            <img class="frame-img" data-lapia-img="feederOlive" alt="Оливкова миска LAPIA" style="max-height:210px; margin-bottom:12px;" />
+            <h3 style="font-size:22px;">Місце для годування в сучасному інтер'єрі</h3>
+            <p class="value-text">Як поєднати стійкість, легкий догляд і спокійні природні відтінки в зоні кухні чи вітальні.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. ДОСТАВКА І ОПЛАТА
+         ====================================================================== -->
+    <section id="view-delivery" class="view-section">
+      <div class="info-panel" style="margin-top: 8px;">
+        <span class="eyebrow">DELIVERY &amp; PAYMENT</span>
+        <h2 class="section-heading" style="margin-bottom:12px;">Доставка і оплата</h2>
+        <p style="color: var(--muted);">Відправляємо замовлення по Україні службами доставки. Безкоштовна доставка діє на замовлення від <strong>3 500 грн</strong>.</p>
+        <div class="two-col" style="margin-top:16px;">
+          <div class="value-item">
+            <div class="value-name">Доставка</div>
+            <p class="value-text">Відправка протягом 1–3 робочих днів у надійній упаковці, яка зберігає форму та фактуру виробів.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-name">Оплата та контакти</div>
+            <p class="value-text">Онлайн-оплата або післяплата при отриманні. Зв'язок із командою: hello@lapia.ua.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         11. ОБРАНЕ & КАБІНЕТ
+         ====================================================================== -->
+    <section id="view-favorites" class="view-section">
+      <div class="section-top" style="margin-top:8px;">
+        <h2 class="section-heading">Обране</h2>
+        <button class="link-action" onclick="switchView('catalog')">До каталогу →</button>
+      </div>
+      <div class="products-grid" id="favoritesGrid"></div>
+    </section>
+
+    <section id="view-account" class="view-section">
+      <div class="info-panel" style="margin-top: 8px;">
+        <h2 class="section-heading" style="margin-bottom:12px;">Особистий кабінет</h2>
+        <p style="color: var(--muted);">Історія замовлень зберігається у вашому браузері.</p>
+        <div id="ordersHistoryList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BACKDROP -->
+  <div class="drawer-backdrop" id="backdrop" onclick="closeAllDrawersAndModals()"></div>
+
+  <!-- ЛІВЕ МЕНЮ (☰) -->
+  <aside class="side-drawer left" id="leftDrawer" aria-label="Повне меню сайту">
+    <div class="drawer-head">
+      <h3 style="font-size:24px;">Усі розділи LAPIA</h3>
+      <button class="icon-btn" onclick="closeAllDrawersAndModals()">✕</button>
+    </div>
+    <div class="drawer-menu-list">
+      <button class="drawer-link" onclick="goDrawer('home')">Головна</button>
+      <button class="drawer-link" onclick="goDrawer('catalog')">Каталог товарів</button>
+      <button class="drawer-link" onclick="goDrawer('dogs')">Для собак</button>
+      <button class="drawer-link" onclick="goDrawer('about')">Про LAPIA · Місія, історія та цінності</button>
+      <button class="drawer-link" onclick="goDrawer('brandbook')">Фірмовий стиль (Бренд-бук)</button>
+      <button class="drawer-link" onclick="goDrawer('yuki')">Маскот Юкі (Yuki)</button>
+      <button class="drawer-link" onclick="goDrawer('campaign')">Рекламна кампанія та SMM</button>
+      <button class="drawer-link" onclick="goDrawer('positioning')">Позиціонування та споживач</button>
+      <button class="drawer-link" onclick="goDrawer('blog')">Блог</button>
+      <button class="drawer-link" onclick="goDrawer('delivery')">Доставка і оплата</button>
+      <button class="drawer-link" onclick="goDrawer('favorites')">Обране</button>
+      <button class="drawer-link" onclick="goDrawer('account')">Особистий кабінет</button>
+    </div>
+  </aside>
+
+  <!-- КОШИК -->
+  <aside class="side-drawer right" id="cartDrawer" aria-label="Кошик">
+    <div class="drawer-head">
+      <h3 style="font-size:24px;">Кошик</h3>
+      <button class="icon-btn" onclick="closeAllDrawersAndModals()">✕</button>
+    </div>
+    <p id="freeShippingNote" class="product-meta" style="margin:0;"></p>
+    <div id="cartItemsContainer" style="display:flex; flex-direction:column; gap:10px; flex:1;"></div>
+    <div style="border-top:1px solid var(--border); padding-top:12px;">
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:10px;">
+        <span>Разом:</span>
+        <span id="cartTotalLabel">0 грн</span>
+      </div>
+      <button class="btn-primary" style="width:100%; justify-content:center;" onclick="openCheckoutModal()">Оформити замовлення</button>
+    </div>
+  </aside>
+
+  <!-- МОДАЛКА ТОВАРУ -->
+  <div class="modal-box" id="productModal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 id="pmTitle" style="font-size:26px;"></h3>
+      <button class="icon-btn" onclick="closeAllDrawersAndModals()">✕</button>
+    </div>
+    <img id="pmImg" class="frame-img" style="max-height:270px; margin-bottom:14px;" alt="" />
+    <p id="pmDesc" style="color:var(--muted); font-size:14px;"></p>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+      <strong id="pmPrice" style="font-size:18px;"></strong>
+      <button class="btn-primary" id="pmAddBtn">Додати в кошик</button>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ОФОРМЛЕННЯ -->
+  <div class="modal-box" id="checkoutModal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="font-size:26px;">Оформлення замовлення</h3>
+      <button class="icon-btn" onclick="closeAllDrawersAndModals()">✕</button>
+    </div>
+    <form onsubmit="submitOrder(event)">
+      <div class="form-field">
+        <label>Ім'я та прізвище</label>
+        <input type="text" id="coName" required placeholder="Марина" />
+      </div>
+      <div class="form-field">
+        <label>Телефон</label>
+        <input type="tel" id="coPhone" required placeholder="+380..." />
+      </div>
+      <div class="form-field">
+        <label>Місто та відділення доставки</label>
+        <input type="text" id="coCity" required placeholder="Ужгород, відділення №1" />
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">Підтвердити замовлення</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const LAPIA_MEDIA = {
+      logo: "assets/photo_2026-11-29_17-02-39.jpg",
+      symbol: "assets/photo_2026-11-29_17-02-29.jpg",
+      yuki: "assets/yuki-approved.jpg",
+      ready: "assets/lapia-ready-concept.png",
+      bed: "assets/concept-pet-bed.jpg",
+      feederOlive: "assets/concept-feeder-olive.jpg",
+      feederWood: "assets/concept-feeder-wood.jpg",
+      leash: "assets/concept-leash.jpg"
+    };
+
+    const MEDIA_LABELS = {
+      logo: "assets/photo_2026-11-29_17-02-39.jpg",
+      symbol: "assets/photo_2026-11-29_17-02-29.jpg",
+      yuki: "assets/yuki-approved.jpg",
+      ready: "assets/lapia-ready-concept.png",
+      bed: "assets/concept-pet-bed.jpg",
+      feederOlive: "assets/concept-feeder-olive.jpg",
+      feederWood: "assets/concept-feeder-wood.jpg",
+      leash: "assets/concept-leash.jpg"
+    };
+
+    const PRODUCTS = [
+      { id: 1, title: "Органайзер LAPIA READY", cat: "home", price: 1850, isNew: true, mediaKey: "ready", desc: "Настінний органайзер для аксесуарів прогулянки з улюбленцем." },
+      { id: 2, title: "Миска оливкова матова", cat: "universal", price: 1120, isNew: true, mediaKey: "feederOlive", desc: "Стійка миска у спокійному оливковому відтінку для щоденного годування." },
+      { id: 3, title: "Миска на дерев'яній підставці", cat: "universal", price: 1690, isNew: true, mediaKey: "feederWood", desc: "Миска на натуральній дерев'яній підставці для зручної пози під час їжі." },
+      { id: 4, title: "Повідець із надійним карабіном", cat: "dogs", price: 1290, isNew: true, mediaKey: "leash", desc: "Практичний повідець для щоденних прогулянок у місті та на природі." },
+      { id: 5, title: "Затишна лежанка LAPIA", cat: "cats", price: 2450, isNew: true, mediaKey: "bed", desc: "М'яка лежанка для спокійного відпочинку та сну." },
+      { id: 6, title: "Набір прогулянковий READY + Повідець", cat: "dogs", price: 2890, isNew: false, mediaKey: "ready", desc: "Комплект для впорядкованого зберігання та зручних виходів на прогулянку." },
+      { id: 7, title: "Комплект мисок Олива та Дерево", cat: "universal", price: 2590, isNew: false, mediaKey: "feederWood", desc: "Поєднання двох текстур для води та корму." },
+      { id: 8, title: "Лежанка для відпочинку в вітальні", cat: "universal", price: 2390, isNew: false, mediaKey: "bed", desc: "Гармонійно вписується в інтер'єр квартири чи будинку." }
+    ];
+
+    const HERO_SLIDES = [
+      { title: "Один світ<br />на двох", subtitle: "Продумані товари для щасливого життя з улюбленцями", mediaKey: "yuki" },
+      { title: "Порядок<br />з першого кроку", subtitle: "Настінний органайзер LAPIA READY та аксесуари для прогулянок", mediaKey: "ready" },
+      { title: "Теплий дім<br />для двох", subtitle: "Миски, лежанки та деталі, створені з турботою щодня", mediaKey: "feederWood" }
+    ];
+
+    const DIRECTION_DETAILS = [
+      "<strong>01. Спільні моменти:</strong> Візуальні історії про ранкові збори, повернення додому та тихий вечірній відпочинок разом, де предмети LAPIA природно підтримують близькість між людиною й улюбленцем.",
+      "<strong>02. Турбота в деталях:</strong> Фокус на дрібницях повсякденного побуту — коли повідець, пакети, ласощі та серветки мають своє місце і не створюють візуального шуму біля входу.",
+      "<strong>03. Краса комфорту:</strong> Демонстрація того, як речі для тварин у кольорах теплого бежевого, приглушеного оливкового та теракотового органічно доповнюють сучасний інтер'єр.",
+      "<strong>04. Продумана функціональність:</strong> Наочні приклади компактності, зручного доступу та ергономіки настінного органайзера LAPIA READY у щоденному використанні.",
+      "<strong>05. Життя разом як історія:</strong> Живі емоції, спільні відкриття й діалог із спільнотою власників тварин за участі маскота Юкі."
+    ];
+
+    const SMM_FORMAT_DETAILS = {
+      "Reels": "<strong>Reels:</strong> Заплановані короткі вертикальні відео «До / Після організації передпокою» та естетичні ранкові рутини з улюбленцем під центральним меседжем «Один світ на двох».",
+      "Stories": "<strong>Stories:</strong> Заплановані щоденні залаштунки підготовки продукту, знайомство з Юкі, опитування власників собак про зберігання речей для прогулянок та вікна запитань.",
+      "Posts": "<strong>Posts:</strong> Заплановані редакційні фото-каруселі про філософію LAPIA, палітру матеріалів, місію бренду та практичні поради для затишного дому з тваринами.",
+      "Product demonstrations": "<strong>Product demonstrations:</strong> Заплановані наочні огляди відділень настінного органайзера LAPIA READY: розміщення повідця, пакетів, ласощів та швидкий доступ перед прогулянкою.",
+      "Lifestyle content": "<strong>Lifestyle content:</strong> Заплановані атмосферні кадри першого продукту в сучасному житловому інтер'єрі, що передають спокій, порядок і гармонію спільного простору.",
+      "Interactive content": "<strong>Interactive content:</strong> Заплановані чеклісти зборів на прогулянку, інтерактивні тести «Який ритм прогулянок у вас?» та обговорення звичок улюбленців.",
+      "UGC": "<strong>UGC:</strong> Заплановане залучення перших власників і пет-спільноти до обміну власними історіями організації простору та щоденними моментами з улюбленцями.",
+      "Influencer collaborations": "<strong>Influencer collaborations:</strong> Заплановані партнерства з українськими пет-блогерами та lifestyle-авторами, які цінують естетику дому й турботу про тварин."
+    };
+
+    let state = {
+      view: "home",
+      category: "all",
+      search: "",
+      heroIdx: 0,
+      favorites: JSON.parse(localStorage.getItem("lapia_favs") || "[]"),
+      cart: JSON.parse(localStorage.getItem("lapia_cart") || "[]"),
+      orders: JSON.parse(localStorage.getItem("lapia_orders") || "[]")
+    };
+
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove("show"), 2200);
+    }
+
+    function copyColorHex(hex) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(hex).catch(() => {});
+      }
+      showToast(`Колір ${hex} скопійовано`);
+    }
+
+    function selectDirection(idx, cardEl) {
+      document.querySelectorAll("#campaignDirectionsGrid .direction-card").forEach((c) => c.classList.remove("active"));
+      if (cardEl) cardEl.classList.add("active");
+      document.getElementById("directionHighlightBox").innerHTML = DIRECTION_DETAILS[idx] || "";
+    }
+
+    function selectSmmFormat(formatName, btnEl) {
+      document.querySelectorAll("#smmFormatChips .format-chip").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("smmFormatDetail").innerHTML = SMM_FORMAT_DETAILS[formatName] || "";
+    }
+
+    function applyMediaToImg(imgEl, mediaKey) {
+      if (!imgEl) return;
+      const srcPath = (LAPIA_MEDIA[mediaKey] || "").trim();
+      imgEl.dataset.mediaKey = mediaKey;
+
+      if (!srcPath) {
+        renderPlaceholderForImg(imgEl, mediaKey);
+        return;
+      }
+
+      imgEl.style.display = "";
+      if (imgEl.nextElementSibling && imgEl.nextElementSibling.classList.contains("img-placeholder")) {
+        imgEl.nextElementSibling.remove();
+      }
+
+      imgEl.onerror = function () {
+        renderPlaceholderForImg(imgEl, mediaKey);
+      };
+      imgEl.src = srcPath;
+    }
+
+    function renderPlaceholderForImg(imgEl, mediaKey) {
+      imgEl.style.display = "none";
+      let ph = imgEl.nextElementSibling;
+      if (!ph || !ph.classList.contains("img-placeholder")) {
+        ph = document.createElement("div");
+        ph.className = "img-placeholder";
+        imgEl.parentNode.insertBefore(ph, imgEl.nextSibling);
+      }
+      const fileLabel = MEDIA_LABELS[mediaKey] || `assets/${mediaKey}`;
+      ph.innerHTML = `<strong>${fileLabel}</strong><span>Перевірте наявність файлу в папці assets</span>`;
+    }
+
+    function refreshAllStaticMedia() {
+      document.querySelectorAll("[data-lapia-img]").forEach((el) => {
+        applyMediaToImg(el, el.getAttribute("data-lapia-img"));
+      });
+      setHeroSlide(state.heroIdx);
+    }
+
+    function setHeroSlide(idx) {
+      state.heroIdx = idx % HERO_SLIDES.length;
+      const slide = HERO_SLIDES[state.heroIdx];
+      document.getElementById("heroTitle").innerHTML = slide.title;
+      document.getElementById("heroSubtitle").textContent = slide.subtitle;
+      applyMediaToImg(document.getElementById("heroSlideImg"), slide.mediaKey);
+
+      document.querySelectorAll(".hero-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === state.heroIdx);
+      });
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll(".view-section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === "view-" + viewName);
+      });
+      document.querySelectorAll(".nav-btn, .subnav-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+      if (viewName === "favorites") renderFavoritesGrid();
+      if (viewName === "account") renderOrdersHistory();
+      if (viewName === "dogs") renderDogsGrid();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll("#categoryChips .chip-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.cat === cat);
+      });
+      switchView("catalog");
+      renderCatalogGrid();
+    }
+
+    function setCatalogCategory(cat, btn) {
+      state.category = cat;
+      document.querySelectorAll("#categoryChips .chip-btn").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderCatalogGrid();
+    }
+
+    function toggleSearchStrip() {
+      const strip = document.getElementById("searchStrip");
+      strip.classList.toggle("open");
+      if (strip.classList.contains("open")) {
+        document.getElementById("globalSearchInput").focus();
+      }
+    }
+
+    function handleSearchInput(val) {
+      state.search = val.trim().toLowerCase();
+      if (state.view !== "catalog") switchView("catalog");
+      renderCatalogGrid();
+    }
+
+    function createProductCardHTML(p) {
+      const isFav = state.favorites.includes(p.id);
+      return `
+        <article class="product-card">
+          <div class="product-media" onclick="openProductModal(${p.id})">
+            <img data-card-media="${p.mediaKey}" alt="${p.title}" />
+            ${p.isNew ? '<span class="tag-new">Новинка</span>' : ""}
+            <button class="fav-btn ${isFav ? "active" : ""}" onclick="event.stopPropagation(); toggleFavorite(${p.id})" aria-label="Обране">♥</button>
+          </div>
+          <div class="product-body">
+            <div class="product-title" onclick="openProductModal(${p.id})">${p.title}</div>
+            <div class="product-meta">${p.desc}</div>
+            <div class="product-footer">
+              <span class="product-price">${p.price.toLocaleString("uk-UA")} грн</span>
+              <button class="add-cart-mini" onclick="addToCart(${p.id})">+ Кошик</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function mountCardMedia(containerEl) {
+      containerEl.querySelectorAll("img[data-card-media]").forEach((img) => {
+        applyMediaToImg(img, img.getAttribute("data-card-media"));
+      });
+    }
+
+    function renderNewProducts() {
+      const grid = document.getElementById("newProductsGrid");
+      const list = PRODUCTS.filter((p) => p.isNew).slice(0, 5);
+      grid.innerHTML = list.map(createProductCardHTML).join("");
+      mountCardMedia(grid);
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById("catalogGrid");
+      const sort = document.getElementById("catalogSortSelect").value;
+      let list = PRODUCTS.filter((p) => {
+        const matchCat = state.category === "all" || p.cat === state.category;
+        const matchSearch = !state.search || p.title.toLowerCase().includes(state.search) || p.desc.toLowerCase().includes(state.search);
+        return matchCat && matchSearch;
+      });
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+
+      document.getElementById("catalogCountLabel").textContent = `Знайдено позицій: ${list.length}`;
+      grid.innerHTML = list.length ? list.map(createProductCardHTML).join("") : `<p class="product-meta">За вашим запитом товарів не знайдено.</p>`;
+      mountCardMedia(grid);
+    }
+
+    function renderDogsGrid() {
+      const grid = document.getElementById("dogsGrid");
+      const list = PRODUCTS.filter((p) => p.cat === "dogs" || p.cat === "home");
+      grid.innerHTML = list.map(createProductCardHTML).join("");
+      mountCardMedia(grid);
+    }
+
+    function renderFavoritesGrid() {
+      const grid = document.getElementById("favoritesGrid");
+      const list = PRODUCTS.filter((p) => state.favorites.includes(p.id));
+      grid.innerHTML = list.length ? list.map(createProductCardHTML).join("") : `<p class="product-meta">Список обраного поки порожній.</p>`;
+      mountCardMedia(grid);
+    }
+
+    function toggleFavorite(id) {
+      if (state.favorites.includes(id)) {
+        state.favorites = state.favorites.filter((x) => x !== id);
+        showToast("Видалено з обраного");
+      } else {
+        state.favorites.push(id);
+        showToast("Додано в обране");
+      }
+      localStorage.setItem("lapia_favs", JSON.stringify(state.favorites));
+      updateBadges();
+      renderNewProducts();
+      renderCatalogGrid();
+      if (state.view === "favorites") renderFavoritesGrid();
+    }
+
+    function addToCart(id) {
+      const existing = state.cart.find((item) => item.id === id);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ id, qty: 1 });
+      saveCart();
+      openCartDrawer();
+    }
+
+    function changeQty(id, delta) {
+      const item = state.cart.find((x) => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter((x) => x.id !== id);
+      saveCart();
+      renderCartDrawer();
+    }
+
+    function saveCart() {
+      localStorage.setItem("lapia_cart", JSON.stringify(state.cart));
+      updateBadges();
+    }
+
+    function updateBadges() {
+      const favBadge = document.getElementById("favBadge");
+      const cartBadge = document.getElementById("cartBadge");
+      favBadge.textContent = state.favorites.length;
+      favBadge.classList.toggle("visible", state.favorites.length > 0);
+
+      const totalQty = state.cart.reduce((sum, x) => sum + x.qty, 0);
+      cartBadge.textContent = totalQty;
+      cartBadge.classList.toggle("visible", totalQty > 0);
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById("backdrop").classList.add("open");
+      document.getElementById("cartDrawer").classList.add("open");
+    }
+
+    function renderCartDrawer() {
+      const wrap = document.getElementById("cartItemsContainer");
+      let total = 0;
+
+      if (!state.cart.length) {
+        wrap.innerHTML = `<p class="product-meta">Кошик порожній.</p>`;
+      } else {
+        wrap.innerHTML = state.cart.map((item) => {
+          const p = PRODUCTS.find((x) => x.id === item.id);
+          if (!p) return "";
+          total += p.price * item.qty;
+          return `
+            <div class="cart-item-row">
+              <img data-cart-media="${p.mediaKey}" alt="${p.title}" />
+              <div style="flex:1;">
+                <div style="font-size:13px; font-weight:600;">${p.title}</div>
+                <div class="product-meta">${p.price.toLocaleString("uk-UA")} грн</div>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(${p.id}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        wrap.querySelectorAll("img[data-cart-media]").forEach((img) => {
+          applyMediaToImg(img, img.getAttribute("data-cart-media"));
+        });
+      }
+
+      const leftForFree = Math.max(0, 3500 - total);
+      document.getElementById("freeShippingNote").textContent =
+        leftForFree === 0
+          ? "Безкоштовна доставка доступна для вашого замовлення."
+          : `До безкоштовної доставки від 3 500 грн залишилося ${leftForFree.toLocaleString("uk-UA")} грн.`;
+      document.getElementById("cartTotalLabel").textContent = `${total.toLocaleString("uk-UA")} грн`;
+    }
+
+    function openProductModal(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById("pmTitle").textContent = p.title;
+      document.getElementById("pmDesc").textContent = p.desc;
+      document.getElementById("pmPrice").textContent = `${p.price.toLocaleString("uk-UA")} грн`;
+      applyMediaToImg(document.getElementById("pmImg"), p.mediaKey);
+      document.getElementById("pmAddBtn").onclick = () => {
+        addToCart(p.id);
+        closeAllDrawersAndModals();
+        openCartDrawer();
+      };
+      document.getElementById("backdrop").classList.add("open");
+      document.getElementById("productModal").classList.add("open");
+    }
+
+    function openCheckoutModal() {
+      if (!state.cart.length) return;
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const total = state.cart.reduce((sum, item) => {
+        const p = PRODUCTS.find((x) => x.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+      const orderNum = "LP-" + Math.floor(100000 + Math.random() * 900000);
+      state.orders.unshift({
+        id: orderNum,
+        name: document.getElementById("coName").value,
+        city: document.getElementById("coCity").value,
+        total
+      });
+      localStorage.setItem("lapia_orders", JSON.stringify(state.orders));
+      state.cart = [];
+      saveCart();
+      closeAllDrawersAndModals();
+      showToast(`Замовлення ${orderNum} успішно оформлено!`);
+    }
+
+    function renderOrdersHistory() {
+      const box = document.getElementById("ordersHistoryList");
+      if (!state.orders.length) {
+        box.innerHTML = `<p class="product-meta">Замовлень ще немає.</p>`;
+        return;
+      }
+      box.innerHTML = state.orders.map((o) => `
+        <div class="value-item" style="margin-bottom:10px;">
+          <strong>Замовлення ${o.id}</strong> — ${o.total.toLocaleString("uk-UA")} грн
+          <div class="product-meta">${o.name} • ${o.city}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("openMenuBtn").addEventListener("click", () => {
+      document.getElementById("backdrop").classList.add("open");
+      document.getElementById("leftDrawer").classList.add("open");
+    });
+
+    function goDrawer(viewName) {
+      closeAllDrawersAndModals();
+      switchView(viewName);
+    }
+
+    function closeAllDrawersAndModals() {
+      document.getElementById("backdrop").classList.remove("open");
+      document.getElementById("leftDrawer").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("productModal").classList.remove("open");
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    refreshAllStaticMedia();
+    renderNewProducts();
+    renderCatalogGrid();
+    updateBadges();
+  </script>
+</body>
+</html>
